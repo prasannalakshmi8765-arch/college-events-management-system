@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Welcome to Admin Dashboard</h1>
+
+    <h2>College Events Administration</h2>
+
+    <p>Admin has complete access to the application.</p>
+
+    <a th:href="@{/events}">View All Events</a>
+
+    <br><br>
+
+    <a th:href="@{/events/new}">Add New Event</a>
+
+    <br><br>
+
+    <a th:href="@{/}">Home</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

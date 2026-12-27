@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Events</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">NNRG COLLEGE</div>
+
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/events}">All Events</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<section class="events">
+
+    <h2 th:text="${pageTitle != null ? pageTitle : 'College Events'}">
+        College Events
+    </h2>
+
+    <p class="section-description">
+        Explore upcoming activities and events at NNRG College.
+    </p>
+
+    <!-- Category navigation -->
+
+    <div class="event-actions">
+
+        <a th:href="@{/events}" class="event-button">
+            All Events
+        </a>
+
+        <a th:href="@{/events/category/Technical}"
+           class="event-button">
+            Technical
+        </a>
+
+        <a th:href="@{/events/category/Cultural}"
+           class="event-button">
+            Cultural
+        </a>
+
+        <a th:href="@{/events/category/Academic}"
+           class="event-button">
+            Academic
+        </a>
+
+    </div>
+
+    <!-- Add Event link for authorized users -->
+
+    <div style="margin:20px 0;">
+        <a th:href="@{/events/new}" class="main-button">
+            Add New Event
+        </a>
+    </div>
+
+    <!-- Event cards -->
+
+    <div class="event-container">
+
+        <div class="event-card"
+             th:each="event : ${events}">
+
+            <h3 th:text="${event.title}">
+                Event Title
+            </h3>
+
+            <p th:text="${event.description}">
+                Event description
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${event.category}"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span th:text="${event.eventDate}"></span>
+            </p>
+
+            <p>
+                <strong>Venue:</strong>
+                <span th:text="${event.venue}"></span>
+            </p>
+
+            <p>
+                <strong>Organizer:</strong>
+                <span th:text="${event.organizer}"></span>
+            </p>
+
+            <div class="event-actions">
+
+                <a th:href="@{/events/edit/{id}(id=${event.id})}"
+                   class="event-button">
+                    Edit
+                </a>
+
+                <form th:action="@{/events/delete/{id}(id=${event.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            class="delete-button"
+                            onclick="return confirm('Delete this event?')">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(events)}">
+        No events are currently available in this category.
+        Please check again later.
+    </p>
+
+    <a th:href="@{/}" class="main-button">
+        Back to Home
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 NNRG College Events Management System.</p>
+</footer>
+
+</body>
+</html>

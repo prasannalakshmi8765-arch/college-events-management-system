@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - NNRG College</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<section class="form-section">
+
+    <h2>Create Your Account</h2>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       style="color:red;">
+    </p>
+
+    <form th:action="@{/register}"
+          th:object="${user}"
+          method="post">
+
+        <label>Full Name</label>
+
+        <input type="text"
+               th:field="*{fullName}"
+               placeholder="Enter your full name"
+               required>
+
+        <label>Email Address</label>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter any valid email address"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Create a password"
+               minlength="8"
+               required>
+
+        <label>Select Account Type</label>
+
+        <select th:field="*{role}" required>
+
+            <option value="STUDENT">
+                Student
+            </option>
+
+            <option value="ORGANIZER">
+                Organizer
+            </option>
+
+        </select>
+
+        <button type="submit" class="main-button">
+            Create Account
+        </button>
+
+    </form>
+
+    <p style="margin-top:20px;">
+
+        Already have an account?
+
+        <a th:href="@{/login}">
+            Login Here
+        </a>
+
+    </p>
+
+    <a th:href="@{/}">
+        Back to Home
+    </a>
+
+</section>
+
+</body>
+</html>

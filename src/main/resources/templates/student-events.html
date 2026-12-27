@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Available College Events</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <section class="events">
+
+        <h2>Available College Events</h2>
+
+        <p>Explore upcoming events and register to participate.</p>
+
+        <a th:href="@{/student/my-registrations}">
+            My Registrations
+        </a>
+
+        <div class="event-container">
+
+            <div class="event-card"
+                 th:each="event : ${events}">
+
+                <h3 th:text="${event.title}"></h3>
+
+                <p th:text="${event.description}"></p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span th:text="${event.category}"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span th:text="${event.eventDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Venue:</strong>
+                    <span th:text="${event.venue}"></span>
+                </p>
+
+                <form th:action="@{/student/register/{id}(id=${event.id})}"
+                      method="post">
+
+                    <button type="submit" class="main-button">
+                        Register Now
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <p th:if="${#lists.isEmpty(events)}">
+            No events are currently available.
+        </p>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - NNRG College</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<section class="form-section">
+
+    <h2>College Portal Login</h2>
+
+    <p th:if="${param.error}"
+       style="color:red;">
+        Invalid email or password.
+    </p>
+
+    <p th:if="${param.roleError}"
+       style="color:red;">
+        Your account type does not match the selected login.
+        Please select the correct role.
+    </p>
+
+    <p th:if="${param.registered}"
+       style="color:green;">
+        Registration successful! Please log in.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Select Login Type</label>
+
+        <select name="role" required>
+
+    <option value="STUDENT"
+        th:selected="${param.role == null or param.role[0] == 'STUDENT'}">
+        Student Login
+    </option>
+
+    <option value="ORGANIZER"
+        th:selected="${param.role != null and param.role[0] == 'ORGANIZER'}">
+        Organizer Login
+    </option>
+
+    <option value="ADMIN"
+        th:selected="${param.role != null and param.role[0] == 'ADMIN'}">
+        Admin Login
+    </option>
+
+</select>
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="username"
+               placeholder="Enter your registered email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit" class="main-button">
+            Login
+        </button>
+
+    </form>
+
+    <p style="margin-top:20px;">
+        Don't have an account?
+    </p>
+
+    <a th:href="@{/register?role=STUDENT}">
+        Register as Student
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/register?role=ORGANIZER}">
+        Register as Organizer
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/}">
+        Back to Home
+    </a>
+
+</section>
+
+</body>
+</html>

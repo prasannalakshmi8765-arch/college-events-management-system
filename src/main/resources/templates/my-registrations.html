@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Registrations</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <section class="events">
+
+        <h2>My Registered Events</h2>
+
+        <p th:if="${param.success}" style="color:green;">
+            Successfully registered for the event!
+        </p>
+
+        <p th:if="${param.cancelled}" style="color:green;">
+            Registration cancelled successfully!
+        </p>
+
+        <div class="event-container">
+
+            <div class="event-card"
+                 th:each="registration : ${registrations}">
+
+                <h3 th:text="${registration.event.title}"></h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span th:text="${registration.event.category}"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span th:text="${registration.event.eventDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Venue:</strong>
+                    <span th:text="${registration.event.venue}"></span>
+                </p>
+
+                <p>
+                    <strong>Registered On:</strong>
+                    <span th:text="${registration.registrationDate}"></span>
+                </p>
+
+                <form th:action="@{/student/cancel/{id}(id=${registration.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            class="delete-button"
+                            onclick="return confirm('Cancel this registration?')">
+
+                        Cancel Registration
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <p th:if="${#lists.isEmpty(registrations)}">
+            You have not registered for any events yet.
+        </p>
+
+        <a th:href="@{/student/events}">
+            Browse More Events
+        </a>
+
+    </section>
+
+</body>
+</html>

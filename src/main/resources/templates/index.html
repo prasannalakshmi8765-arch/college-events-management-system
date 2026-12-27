@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Events Management System</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .login-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .login-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            min-width: 190px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            z-index: 1000;
+        }
+
+        .login-dropdown:hover .login-dropdown-content,
+        .login-dropdown:focus-within .login-dropdown-content {
+            display: block;
+        }
+
+        .login-dropdown-content a {
+            display: block;
+            padding: 12px 15px;
+            color: #173b63;
+            text-decoration: none;
+        }
+
+        .login-dropdown-content a:hover {
+            background: #eef4fa;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                NNRG COLLEGE
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a th:href="@{/}">Home</a>
+                </li>
+
+                <li>
+                    <a href="#events">Events</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+                <li>
+                    <a th:href="@{/events}">All Events</a>
+                </li>
+
+                <li class="login-dropdown">
+
+                    <a href="#login-options"
+                       aria-haspopup="true">
+                        Login ▼
+                    </a>
+
+                    <div class="login-dropdown-content"
+                         id="login-options">
+
+                        <a th:href="@{/login?role=STUDENT}">
+                            🎓 Student Login
+                        </a>
+
+                        <a th:href="@{/login?role=ORGANIZER}">
+                            📅 Organizer Login
+                        </a>
+
+                        <a th:href="@{/login?role=ADMIN}">
+                            🛡 Admin Login
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <a th:href="@{/register?role=STUDENT}">
+                        Register
+                    </a>
+                </li>
+
+            </ul>
+
+            <a href="#events" class="nav-button">
+                Explore Events
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome-text">
+                WELCOME TO NNRG COLLEGE
+            </p>
+
+            <h1>
+                <span th:text="${collegeName}">
+                    NNRG College
+                </span>
+            </h1>
+
+            <h2>
+                College Events & Activities
+                Management System
+            </h2>
+
+            <p th:text="${message}">
+                Welcome to our college events portal.
+            </p>
+
+            <a href="#events" class="main-button">
+                Discover Events
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="about" id="about">
+
+        <h2>About Our Portal</h2>
+
+        <p>
+            Our College Events Management System provides
+            a single platform for students to explore
+            college events, participate in activities
+            and stay updated with campus happenings.
+        </p>
+
+    </section>
+
+
+    <!-- Events Section -->
+
+    <section class="events" id="events">
+
+        <h2>Explore Our Events</h2>
+
+        <p class="section-description">
+
+            Discover technical, cultural and academic
+            activities happening at our college.
+
+        </p>
+
+        <div class="event-container">
+
+
+            <!-- Technical Events -->
+
+            <div class="event-card">
+
+                <div class="event-icon">💻</div>
+
+                <h3>Technical Events</h3>
+
+                <p>
+                    Participate in coding competitions,
+                    hackathons, workshops and technical
+                    activities.
+                </p>
+
+                <a th:href="@{/events/category/Technical}"
+                   class="event-button">
+
+                    Explore More
+
+                </a>
+
+            </div>
+
+
+            <!-- Cultural Events -->
+
+            <div class="event-card">
+
+                <div class="event-icon">🎭</div>
+
+                <h3>Cultural Events</h3>
+
+                <p>
+                    Enjoy cultural festivals, music,
+                    dance, celebrations and student
+                    performances.
+                </p>
+
+                <a th:href="@{/events/category/Cultural}"
+                   class="event-button">
+
+                    Explore More
+
+                </a>
+
+            </div>
+
+
+            <!-- Academic Events -->
+
+            <div class="event-card">
+
+                <div class="event-icon">📚</div>
+
+                <h3>Academic Events</h3>
+
+                <p>
+                    Attend seminars, guest lectures,
+                    conferences and academic workshops.
+                </p>
+
+                <a th:href="@{/events/category/Academic}"
+                   class="event-button">
+
+                    Explore More
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+
+        
+<!-- Latest Events Section -->
+
+<section class="events" id="latest-events">
+
+    <h2>Latest College Events</h2>
+
+    <p class="section-description">
+        Explore events organized by our college organizers and administrators.
+    </p>
+
+    <div class="event-container">
+
+        <div class="event-card"
+             th:each="event : ${events}">
+
+            <h3 th:text="${event.title}">
+                Event Title
+            </h3>
+
+            <p th:text="${event.description}">
+                Event Description
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${event.category}"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span th:text="${event.eventDate}"></span>
+            </p>
+
+            <p>
+                <strong>Venue:</strong>
+                <span th:text="${event.venue}"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(events)}">
+        No events have been added yet.
+    </p>
+
+    <a th:href="@{/events}" class="main-button">
+        View All Events
+    </a>
+
+</section>
+        
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 NNRG College Events Management System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

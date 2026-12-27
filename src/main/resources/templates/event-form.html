@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Event Form</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <section class="form-section">
+
+        <h2 th:text="${event.id == null ?
+            'Add New Event' : 'Update Event'}">
+            Add New Event
+        </h2>
+
+        <form th:action="@{/events/save}"
+              th:object="${event}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Event Title</label>
+            <input type="text"
+                   th:field="*{title}"
+                   placeholder="Enter event title"
+                   required>
+
+            <label>Description</label>
+            <textarea th:field="*{description}"
+                      placeholder="Enter event description"
+                      required></textarea>
+
+            <label>Event Category</label>
+
+<select th:field="*{category}" required>
+
+    <option value="">Select Event Category</option>
+
+    <option value="Technical">Technical Events</option>
+
+    <option value="Cultural">Cultural Events</option>
+
+    <option value="Academic">Academic Events</option>
+
+</select>
+
+            <label>Event Date</label>
+            <input type="date"
+                   th:field="*{eventDate}"
+                   required>
+
+            <label>Venue</label>
+            <input type="text"
+                   th:field="*{venue}"
+                   placeholder="Enter venue"
+                   required>
+
+            <label>Organizer</label>
+            <input type="text"
+                   th:field="*{organizer}"
+                   placeholder="Enter organizer name"
+                   required>
+
+            <button type="submit" class="main-button">
+                Save Event
+            </button>
+
+            <a th:href="@{/events}" class="cancel-button">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

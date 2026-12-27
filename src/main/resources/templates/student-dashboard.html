@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Welcome to Student Dashboard</h1>
+
+    <h2>College Events Management System</h2>
+
+    <p>You can explore all available college events here.</p>
+
+    <a th:href="@{/events}">View Available Events</a>
+
+    <br><br>
+
+    <a th:href="@{/}">Home</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
