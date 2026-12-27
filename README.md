@@ -1,87 +1,41 @@
 # College Events & Activities Management System
 
-A web-based application developed to manage college events and activities efficiently. It provides separate access for students, organizers, and administrators.
+## About the Project
 
-## Features
+The **College Events & Activities Management System** is a web-based application developed using Java and Spring Boot to simplify and streamline the management of college events and activities.
 
-- User login and registration
-- Role-based access for Students, Organizers, and Admins
-- Create and manage college events
-- Browse events by category
-- Student event registration
-- View registered events
-- Admin dashboard
-- Organizer dashboard
-- Student dashboard
+The platform provides a centralized environment where students can explore upcoming events and register for activities, organizers can create and manage events, and administrators can oversee the overall system.
+
+It aims to reduce manual event-management work, improve communication, and make participation in college activities easier.
+
+## Key Modules
+
+### 1. Student Module
+- Register and log in securely.
+- Browse available college events.
+- Explore events by category.
+- Register for events.
+- View personal event registrations.
+
+### 2. Organizer Module
+- Access an organizer dashboard.
+- Create and manage college events.
+- View event-related information and registrations.
+
+### 3. Admin Module
+- Access the admin dashboard.
+- Manage college events.
+- Oversee platform activities.
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Java 25 | Backend programming |
-| Spring Boot | Application framework |
-| Spring Security | Authentication and authorization |
-| Spring Data JPA | Database operations |
-| Thymeleaf | Frontend templates |
-| HTML, CSS, JavaScript | User interface |
-| MySQL | Database |
-| Maven | Dependency management |
+- **Backend:** Java, Spring Boot
+- **Frontend:** HTML, CSS, JavaScript, Thymeleaf
+- **Database:** MySQL
+- **Security:** Spring Security
+- **ORM:** Spring Data JPA
+- **Build Tool:** Maven
 
-## Project Structure
+## Project Goal
 
-```text
-college-events/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/example/collegeevents/
-│   │   └── resources/
-│   │       ├── templates/
-│   │       ├── static/
-│   │       └── application.properties
-│   └── test/
-├── pom.xml
-└── README.md
-```
-
-## Database Setup
-
-1. Install MySQL.
-2. Create a database:
-
-```sql
-CREATE DATABASE college_events;
-```
-
-3. Configure your database connection using environment variables or a local configuration file.
-
-## Run the Application
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/prasanna lakshmi/college-events-management-system.git
-```
-
-2. Open the project in Eclipse or another Java IDE.
-3. Configure your MySQL database connection.
-4. Run `CollegeEventsApplication.java`.
-5. Open your browser:
-
-```text
-http://localhost:8083
-```
-
-## Event Categories
-
-- Technical
-- Cultural
-- Academic
-
-## Project Objective
-
-To simplify college event management by providing a centralized platform for event creation, student participation, and administrative management.
-
-## Developer
-
-Developed as a Java Spring Boot academic project.
+To provide a centralized, user-friendly platform that improves coordination between students, event organizers, and college administrators.
